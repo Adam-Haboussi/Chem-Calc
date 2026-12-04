@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Optional
 from drafter import *
 
 set_website_title("Chem Calc")
@@ -24,7 +25,7 @@ class State:
     reaction: str
     chemicals: list[Chemical]
     actual_yield: float
-    product: Chemical | None
+    product: Optional[Chemical]
     limiting_reactant: str
     theoretical_yield: float
     percent_yield: float
@@ -182,20 +183,17 @@ def find_product(reaction: str) -> Chemical:
 
 # ---------- Navigation ----------
 
-def nav_bar() -> Div:
-    return Div(
-        Span(
-            Link("Home", "/"),
-            " | ",
-            Link("Calculate", "/calculate"),
-            " | ",
-            Link("Examples", "/examples"),
-            " | ",
-            Link("Formulas", "/formulas"),
-            " | ",
-            Link("How to Use", "/how_to_use")
-        ),
-        HorizontalRule()
+def nav_bar() -> Span:
+    return Span(
+        Link("Home", "/"),
+        " | ",
+        Link("Calculate", "/calculate"),
+        " | ",
+        Link("Examples", "/examples"),
+        " | ",
+        Link("Formulas", "/formulas"),
+        " | ",
+        Link("How to Use", "/how_to_use")
     )
 
 def make_page(state: State, content: list) -> Page:
@@ -322,15 +320,13 @@ def example_section(example: dict) -> list:
         items.append(Text("• " + reactant))
     items.append(Text("Actual product mass (g): " + example["actual"]))
     items.append(Text("Expected result: " + example["answer"]))
-    items.append(HorizontalRule())
     return items
 
 @route("/examples")
 def examples(state: State) -> Page:
     content = [
         Header("Examples"),
-        Text("Copy any example into the Calculate page to try it out. See the How to Use page for tips."),
-        HorizontalRule()
+        Text("Copy any example into the Calculate page to try it out. See the How to Use page for tips.")
     ]
 
     for example in EXAMPLES:
