@@ -210,7 +210,7 @@ def home(state: State) -> Page:
 
 @route("/calculate")
 def calculate(state: State) -> Page:
-    content = [Header("Stoichiometry Calculator")]
+    content: list = [Header("Stoichiometry Calculator")]
 
     if state.message:
         content.append(Text("Error: " + state.message))
@@ -311,7 +311,7 @@ EXAMPLES = [
 ]
 
 def example_section(example: dict) -> list:
-    items = [
+    items: list = [
         Header(example["name"], 2),
         Text("Reaction: " + example["reaction"]),
         Text("Reactants (enter one per line as formula,coefficient,mass):")
@@ -324,7 +324,7 @@ def example_section(example: dict) -> list:
 
 @route("/examples")
 def examples(state: State) -> Page:
-    content = [
+    content: list = [
         Header("Examples"),
         Text("Copy any example into the Calculate page to try it out. See the How to Use page for tips.")
     ]
